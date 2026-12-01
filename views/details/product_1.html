@@ -59,18 +59,15 @@
             </li>
         </ul>
 
-        <a class="btn btn-3d" href="viewer.html">See 3D Model of the E-Scooter</a>
+        <a class="btn btn-3d" href="#meuCanvas">See 3D Model of the E-Scooter</a>
         </section>
     </main>
 
-
-    <canvas>
-
-
+    <div>
+        <canvas id="meuCanvas"></canvas>
 
 
-        <h1>ASDASD</h1>
-    </canvas>
+    </div>
 
     <footer class="footer">
 		<div class="container footer-inner">
@@ -83,6 +80,19 @@
 		</div>
 	</footer>
     
+    
+  <!-- Scripts -->
+  <script type="importmap">
+    {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" defer src="../scripts/cena.js"></script>
+
+
     <script src="product.js"></script>
 </body>
 </html>
