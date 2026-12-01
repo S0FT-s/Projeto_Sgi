@@ -63,11 +63,82 @@
         </section>
     </main>
 
-    <div>
-        <canvas id="meuCanvas"></canvas>
+    <section class="container viewer-section" aria-label="3D Scooter Viewer">
+        <div class="viewer-box">
+            <canvas id="meuCanvas"></canvas>
 
+            <div class="viewer-hud">
+                <!-- Coluna 1: Settings -->
+                <div class="hud-card hud-settings">
+                    <h2 class="hud-title">Settings:</h2>
+                    
+                    <div class="toggle-group">
+                        <label class="toggle-item">
+                            <span>Shadows:</span>
+                            <input type="checkbox" id="btn_shadow" class="toggle-input">
+                            <span class="toggle-switch"></span>
+                        </label>
 
-    </div>
+                        <label class="toggle-item">
+                            <span>Visibility:</span>
+                            <input type="checkbox" id="toggle-visibility" class="toggle-input" checked>
+                            <span class="toggle-switch"></span>
+                        </label>
+                    </div>
+
+                    <div class="view-buttons" role="group" aria-label="Camera views">
+                        <button type="button" id="btn-front" class="view-btn active" data-view="front">Front</button>
+                        <button type="button" id="btn-back" class="view-btn" data-view="back">Back</button>
+                        <button type="button" id="btn-left" class="view-btn" data-view="left">Left</button>
+                        <button type="button" id="btn-right" class="view-btn" data-view="right">Right</button>
+                    </div>
+
+                    <button type="button" id="btn-reset" class="reset-btn">Reset</button>
+                </div>
+
+                <!-- Coluna 2: Specs extra (Grelha 3x2) -->
+                <div class="hud-specs-grid">
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Max Incline:</span>
+                        <strong class="hud-spec-value">15%</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Max supported weight:</span>
+                        <strong class="hud-spec-value">100 Kg</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Folded Size(mm):</span>
+                        <strong class="hud-spec-value">1168×540×565</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Battery Capacity:</span>
+                        <strong class="hud-spec-value">275 Wh</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Charging Time:</span>
+                        <strong class="hud-spec-value">5 hours</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Wheels:</span>
+                        <strong class="hud-spec-value">10 inch tubeless tire</strong>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Cores -->
+                <div class="hud-card hud-colors">
+                    <h2 class="hud-title center">Current Selected Color</h2>
+                    <div id="current-color-display" class="current-color-box" style="background-color: #2B2B2B;"></div>
+
+                    <p class="hud-subtitle">Other Available Colors</p>
+                    <div class="color-swatches">
+                        <button type="button" class="swatch-btn" data-color="#FFFFFF" aria-label="White" style="background-color: #FFFFFF;"></button>
+                        <button type="button" class="swatch-btn active" data-color="#2B2B2B" aria-label="Dark Grey" style="background-color: #2B2B2B;"></button>
+                        <button type="button" class="swatch-btn" data-color="#C8102E" aria-label="Red" style="background-color: #C8102E;"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <footer class="footer">
 		<div class="container footer-inner">
