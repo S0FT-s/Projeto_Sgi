@@ -82,7 +82,7 @@ let btn_front = document.getElementById('btn-front');
 let btn_back = document.getElementById('btn-back');
 let btn_left = document.getElementById('btn-left');
 let btn_right = document.getElementById('btn-right');
-
+let btn_reset = document.getElementById('btn-reset');
 
 btn_shadow.addEventListener('click', function toggleShadow(){
     pointLight.castShadow = !pointLight.castShadow;
@@ -91,6 +91,7 @@ btn_shadow.addEventListener('click', function toggleShadow(){
 });
 
 btn_front.addEventListener('click', function SetCameraFront(){
+    btn_front.se
     camera.position.set(2, 1, 0);
     camera.lookAt(0, 0, 0);
     renderize();
@@ -111,5 +112,15 @@ btn_left.addEventListener('click', function SetCameraLeft(){
 btn_right.addEventListener('click', function SetCameraRigth(){
     camera.position.set(0, 1, -2);
     camera.lookAt(0, 0, 0);
+    renderize();
+});
+
+btn_reset.addEventListener('click',function Reset(){
+    
+    pointLight.castShadow = false;
+    btn_shadow.checked = pointLight.castShadow;
+    camera.position.set(2, 2, 2);
+    camera.lookAt(0, 0, 0);
+
     renderize();
 });
