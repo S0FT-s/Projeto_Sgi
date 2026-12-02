@@ -84,6 +84,17 @@ let btn_left = document.getElementById('btn-left');
 let btn_right = document.getElementById('btn-right');
 let btn_reset = document.getElementById('btn-reset');
 
+function removeActiveClasses(){
+    btn_front.classList.remove("active");
+    btn_back.classList.remove("active");
+    btn_left.classList.remove("active");
+    btn_right.classList.remove("active");
+}
+function changeActiveCamera(btn_to_activate){
+    removeActiveClasses();
+    btn_to_activate.classList.add("active");
+}
+
 btn_shadow.addEventListener('click', function toggleShadow(){
     pointLight.castShadow = !pointLight.castShadow;
     btn_shadow.checked = pointLight.castShadow;
@@ -91,32 +102,35 @@ btn_shadow.addEventListener('click', function toggleShadow(){
 });
 
 btn_front.addEventListener('click', function SetCameraFront(){
-    btn_front.se
     camera.position.set(2, 1, 0);
     camera.lookAt(0, 0, 0);
+    changeActiveCamera(this);
     renderize();
 });
 
 btn_back.addEventListener('click', function SetCameraBack(){
     camera.position.set(-2, 1, 0);
     camera.lookAt(0, 0, 0);
+    changeActiveCamera(this);
     renderize();
 });
 
 btn_left.addEventListener('click', function SetCameraLeft(){
     camera.position.set(0, 1, 2);
     camera.lookAt(0, 0, 0);
+    changeActiveCamera(this);
     renderize();
 });
 
 btn_right.addEventListener('click', function SetCameraRigth(){
     camera.position.set(0, 1, -2);
     camera.lookAt(0, 0, 0);
+    changeActiveCamera(this);
     renderize();
 });
 
 btn_reset.addEventListener('click',function Reset(){
-    
+    removeActiveClasses();
     pointLight.castShadow = false;
     btn_shadow.checked = pointLight.castShadow;
     camera.position.set(2, 2, 2);

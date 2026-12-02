@@ -79,21 +79,32 @@
                             <span class="toggle-switch"></span>
                         </label>
 
-                        <label class="toggle-item">
-                            <span>Visibility:</span>
-                            <input type="checkbox" id="toggle-visibility" class="toggle-input" checked>
-                            <span class="toggle-switch"></span>
-                        </label>
+                        <div class="color-radios" role="radiogroup" aria-labelledby="color-label">
+                            <span class="color-label" id="color-label">Color:</span>
+                            <label class="color-radio">
+                                <input type="radio" name="color" value="white" aria-label="White">
+                                <span class="color-dot dot-white"></span>
+                            </label>
+                            <label class="color-radio">
+                                <input type="radio" name="color" value="black" aria-label="Black" checked>
+                                <span class="color-dot dot-black"></span>
+                            </label>
+                            <label class="color-radio">
+                                <input type="radio" name="color" value="red" aria-label="Red">
+                                <span class="color-dot dot-red"></span>
+                            </label>
+                        </div>
                     </div>
-
+   
+                    <span class="toggle-item" style="cursor: default;">Camera Position:</span>
                     <div class="view-buttons" role="group" aria-label="Camera views">
-                        <button type="button" id="btn-front" class="view-btn active" data-view="front">Front</button>
+                        <button type="button" id="btn-front" class="view-btn" data-view="front">Front</button>
                         <button type="button" id="btn-back" class="view-btn" data-view="back">Back</button>
                         <button type="button" id="btn-left" class="view-btn" data-view="left">Left</button>
                         <button type="button" id="btn-right" class="view-btn" data-view="right">Right</button>
                     </div>
 
-                    <button type="button" id="btn-reset" class="reset-btn">Reset</button>
+                    <button type="button" id="btn-reset" class="reset-btn">Reset All</button>
                 </div>
 
                 <!-- Coluna 2: Specs extra (Grelha 3x2) -->
@@ -124,16 +135,14 @@
                     </div>
                 </div>
 
-                <!-- Coluna 3: Cores -->
-                <div class="hud-card hud-colors">
-                    <h2 class="hud-title center">Current Selected Color</h2>
-                    <div id="current-color-display" class="current-color-box" style="background-color: #2B2B2B;"></div>
-
-                    <p class="hud-subtitle">Other Available Colors</p>
-                    <div class="color-swatches">
-                        <button type="button" class="swatch-btn" data-color="#FFFFFF" aria-label="White" style="background-color: #FFFFFF;"></button>
-                        <button type="button" class="swatch-btn active" data-color="#2B2B2B" aria-label="Dark Grey" style="background-color: #2B2B2B;"></button>
-                        <button type="button" class="swatch-btn" data-color="#C8102E" aria-label="Red" style="background-color: #C8102E;"></button>
+                <!-- Coluna 3: Animacoes -->
+                <div class="hud-card hud-animations">
+                    <h2 class="hud-title center">Animations:</h2>
+                    <div class="animation-grid">
+                        <button type="button" id="btn-toggle-fold" class="active">Toggle Fold</button>
+                        <button type="button" id="btn-move">Move</button>
+                        <button type="button" id="btn-steer">Steer</button>
+                        <button type="button" id="btn-stop">Stop</button>
                     </div>
                 </div>
             </div>

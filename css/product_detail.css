@@ -120,7 +120,7 @@
 	left: 16px;
 	right: 16px;
 	display: grid;
-	grid-template-columns: 1.1fr 1.5fr 1fr;
+	grid-template-columns: 1fr 1.3fr 1fr;
 	gap: 12px;
 	pointer-events: none; /* Permite rodar o modelo 3D nos espaços entre cartões */
 }
@@ -201,11 +201,52 @@
 }
 
 .toggle-input:checked + .toggle-switch {
-	background: var(--yellow);
+	background: var(--black);
 }
 
 .toggle-input:checked + .toggle-switch::after {
 	transform: translateX(18px);
+}
+
+/* Color picker */
+.color-radios {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.color-label {
+	font-size: 0.8125rem;
+	color: var(--text-secondary);
+	margin-right: 4px;
+}
+.color-radio {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+.color-radio input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+.color-dot {
+	display: block;
+	width: 22px;
+	height: 22px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+}
+.dot-white { background: #FFFFFF; }
+.dot-black { background: #2B2B2B; }
+.dot-red   { background: #C8102E; }
+.color-radio input:checked + .color-dot {
+	outline: 2px solid var(--black);
+	outline-offset: 2px;
+}
+.color-radio input:focus-visible + .color-dot {
+	outline: 2px dashed var(--black);
+	outline-offset: 2px;
 }
 
 /* Botões de câmara (Front, Back, Left, Right) */
@@ -228,7 +269,7 @@
 }
 
 .view-btn:hover {
-	background: #EAEAE6;
+	background: var(--surface);
 }
 
 .view-btn.active {
@@ -239,18 +280,18 @@
 
 /* Botão Reset */
 .reset-btn {
-	width: 45%;
+	width: 40%;
 	padding: 7px 12px;
 	font: 600 0.8125rem/1 Inter, system-ui, sans-serif;
 	background: #FFFFFF;
 	color: var(--text);
-	border: 1.5px solid var(--black);
+	border: 1px solid var(--black);
 	border-radius: 4px;
 	cursor: pointer;
 }
 
 .reset-btn:hover {
-	background: var(--yellow);
+	background: var(--surface);
 }
 
 /* Grelha central de 6 specs */
@@ -285,52 +326,39 @@
 	color: var(--text);
 }
 
-/* Cartão de Cores */
-.hud-colors {
+/* Botoes das animações */
+.hud-animations{
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	justify-content: space-between;
+	justify-content: center;
+}
+.animation-grid {
+	display: grid; 
+	grid-template-columns: 1fr 1fr; 
+	gap: 8px;
 }
 
-.current-color-box {
-	width: 65%;
-	height: 22px;
-	border-radius: 4px;
-	border: 1px solid var(--border);
-	margin-bottom: 8px;
-}
-
-.hud-subtitle {
-	margin: 0 0 8px;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: var(--text);
-}
-
-.color-swatches {
-	display: flex;
+.animation-grid button{
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 14px;
-}
-
-.swatch-btn {
-	width: 34px;
-	height: 34px;
+	min-height: 40px;
+	padding: 0 12px;
+	background: var(--bg);
+	color: var(--black);
+	border: 1.5px solid var(--black);
 	border-radius: 4px;
-	border: 1px solid var(--border);
+	font: 600 0.875rem/1 Inter, system-ui, sans-serif;
 	cursor: pointer;
-	transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.swatch-btn:hover {
-	transform: scale(1.06);
+.animation-grid button:hover{
+	background: var(--surface);
 }
 
-.swatch-btn.active {
-	outline: 2px solid var(--black);
-	outline-offset: 2px;
+.animation-grid button.active {
+	background: #D6D6D2;
+	font-weight: 600;
 }
 
 /* ===== Responsividade do Viewer 3D ===== */
@@ -345,7 +373,6 @@
 		position: static;
 		grid-template-columns: 1fr;
 		padding: 16px;
-		background: #3F3F3F;
 	}
 }
 
