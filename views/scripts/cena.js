@@ -26,8 +26,6 @@ scene.add(gridHelper);
 const axesHelper = new THREE.AxesHelper(5);
 scene.add(axesHelper);
 
-
-
 const camera = new THREE.PerspectiveCamera(70, width / height, 0.01, 1000);
 camera.position.set(2, 2, 2);
 camera.lookAt(0, 0, 0);
@@ -51,7 +49,8 @@ scene.add(pointLight);
 let cube = null;
 let original = null;   // NEW: replaces old_material
 const loader = new GLTFLoader();
-
+let mixer;
+const actions = {};
 
 loader.load('../../modelo/Trotinete.gltf', function (gltf) {
     gltf.scene.traverse(function (element) {
@@ -71,12 +70,38 @@ loader.load('../../modelo/Trotinete.gltf', function (gltf) {
         }
     });
     scene.add(gltf.scene);
+    mixer = new THREE.AnimationMixer(gltf.scene);
+    for(const clip of gltf.animations){
+        console.log("nome = "+clip.name);
+        actions[clip.name] = mixer.clipAction(clip);
+    }
     renderize();
 });
 
+let timer = new THREE.Timer();
+let delta = 0;
+const minimum_latency = 1 / 60;
+
+//animações
+function animation(){
+    requestAnimationFrame(animation);
+    
+    timer.update()    
+    delta += timer.getDelta();
+
+    if (delta < minimum_latency) 
+        return;
+
+    const step = Math.floor(delta / minimum_latency) * minimum_latency;
+    mixer.update(step);
+    delta %= minimum_latency;
+    renderer.render(scene,camera);
+}
+
+animation();
+
 
 //Parte Responsavel pelos angulos de vizualização
-
 let btn_shadow = document.getElementById('btn_shadow');
 let btn_front = document.getElementById('btn-front');
 let btn_back = document.getElementById('btn-back');
@@ -137,4 +162,31 @@ btn_reset.addEventListener('click',function Reset(){
     camera.lookAt(0, 0, 0);
 
     renderize();
+});
+
+
+//Butoẽs responsaveis pelas animações
+let btn_fold = document.getElementById('btn-toggle-fold');
+let btn_move = document.getElementById('btn-move');
+let btn_steer = document.getElementById('btn-steer');
+let btn_stop = document.getElementById('btn-stop');
+
+//Serve para evitar ter varias animações a correr 
+let animation_dobrar = false;
+let animation_move   = false;
+let animation_steer  = false;
+let animation_stop   = false;
+
+
+btn_fold.addEventListener('click',function playFold(){
+    if(animation_dobrar){
+        actions['PIVO_DOBRAR_GUIADORAction.003'].stop();    
+    }
+    if(animation_move || animation_steer || animation_stop){
+        return
+    }
+    if(!animation_dobrar){
+        actions['PIVO_DOBRAR_GUIADORAction.003'].play();
+    }
+    animation_dobrar = !animation_dobrar;
 });
