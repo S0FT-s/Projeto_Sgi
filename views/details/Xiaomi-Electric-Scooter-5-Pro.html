@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Details - Xiaomi Electric Scooter 5 Pro | Troti</title>
+	<link rel="shortcut icon" type="image/x-icon" href="../../images/logo/TROTI LOGO - SGI.png"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="../../css/styles.css">
+	<link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/product_detail.css">
+</head> 
+<body>
+	<header class="nav">
+		<div class="container nav-inner">
+			<a class="brand" href="../index.html" aria-label="Troti, home">
+				<img src="../../images/logo/TROTI LOGO - SGI.png" alt="" width="40" height="40">
+				<span class="brand-name">Troti</span>
+			</a>
+			<nav aria-label="Main">
+			<a class="nav-link" href="../index.html">Home</a>
+			<a class="nav-link" href="../products.html">Products</a>
+			</nav>
+		</div>
+	</header>
+
+    <main class="container product-page">
+        <!-- Image gallery -->
+        <section 
+            class="gallery"
+            aria-label="Product photos" 
+            data-folder="../../images/Xiaomi-Electric-Scooter-5-Pro/"
+            data-photos="front.webp,folded.jpg,handlebar.png"
+            data-scooter_name="Xiaomi Electric Scooter 5 Pro"
+        >
+        <button class="gallery-btn" id="prev" type="button" aria-label="Previous photo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <img id="gallery-img" class="gallery-img"
+            src="../../images/Xiaomi-Electric-Scooter-5-Pro/front.webp"
+            alt="Xiaomi Electric Scooter 5 Pro electric scooter, photo 1">
+        <button class="gallery-btn" id="next" type="button" aria-label="Next photo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        </section>
+
+        <!-- Product info -->
+        <section class="info">
+        <h1 class="product-name">Xiaomi Electric Scooter 5 Pro</h1>
+
+        <p class="product-price">499,99 €</p>
+        <p class="small">Estimated Price</p>
+
+        <ul class="spec-grid">
+            <li class="spec"><p class="spec-main">Range: 60 Km</p></li>
+            <li class="spec"><p class="spec-main">Top Speed: 25 Km/h</p></li>
+            <li class="spec"><p class="spec-main">Weight: 22.4 kg</p></li>
+            <li class="spec">
+                <p class="spec-main">Motor Power: 400W (1000W Peak)</p>
+                <p class="small">Great for urban bridges</p>
+            </li>
+        </ul>
+
+        <a class="btn btn-3d" href="#meuCanvas">See 3D Model of the E-Scooter</a>
+        </section>
+    </main>
+
+    <section class="container viewer-section" aria-label="3D Scooter Viewer">
+        <div class="viewer-box">
+            <canvas id="meuCanvas"></canvas>
+
+            <div class="viewer-hud">
+                <!-- Coluna 1: Settings -->
+                <div class="hud-card hud-settings">
+                    <h2 class="hud-title">Settings:</h2>
+                    
+                    <div class="toggle-group">
+                        <label class="toggle-item">
+                            <span>Shadows:</span>
+                            <input type="checkbox" id="btn_shadow" class="toggle-input">
+                            <span class="toggle-switch"></span>
+                        </label>
+
+                        <div class="color-radios" role="radiogroup" aria-labelledby="color-label">
+                            <span class="color-label" id="color-label">Color:</span>
+                            <label class="color-radio">
+                                <input type="radio" name="color" value="white" aria-label="White">
+                                <span class="color-dot dot-white"></span>
+                            </label>
+                            <label class="color-radio">
+                                <input type="radio" name="color" value="black" aria-label="Black" checked>
+                                <span class="color-dot dot-black"></span>
+                            </label>
+                            <label class="color-radio">
+                                <input type="radio" name="color" value="red" aria-label="Red">
+                                <span class="color-dot dot-red"></span>
+                            </label>
+                        </div>
+                    </div>
+   
+                    <span class="toggle-item" style="cursor: default;">Camera Position:</span>
+                    <div class="view-buttons" role="group" aria-label="Camera views">
+                        <button type="button" id="btn-front" class="view-btn" data-view="front">Front</button>
+                        <button type="button" id="btn-back" class="view-btn" data-view="back">Back</button>
+                        <button type="button" id="btn-left" class="view-btn" data-view="left">Left</button>
+                        <button type="button" id="btn-right" class="view-btn" data-view="right">Right</button>
+                    </div>
+
+                    <button type="button" id="btn-reset" class="reset-btn">Reset All</button>
+                </div>
+
+                <!-- Coluna 2: Specs extra (Grelha 3x2) -->
+                <div class="hud-specs-grid">
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Max Incline:</span>
+                        <strong class="hud-spec-value">22%</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Max supported weight:</span>
+                        <strong class="hud-spec-value">120 Kg</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Folded Size(mm):</span>
+                        <strong class="hud-spec-value">1192×584×565</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Battery Capacity:</span>
+                        <strong class="hud-spec-value">477 Wh</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Charging Time:</span>
+                        <strong class="hud-spec-value">9 hours</strong>
+                    </div>
+                    <div class="hud-spec-card">
+                        <span class="hud-spec-label">Wheels:</span>
+                        <strong class="hud-spec-value">10 inch tubeless tire</strong>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Animacoes -->
+                <div class="hud-card hud-animations">
+                    <h2 class="hud-title center">Animations:</h2>
+                    <div class="animation-grid">
+                        <button type="button" id="btn-toggle-fold" class="active">Toggle Fold</button>
+                        <button type="button" id="btn-move">Move</button>
+                        <button type="button" id="btn-steer">Steer</button>
+                        <button type="button" id="btn-stop">Stop</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+		<div class="container footer-inner">
+			<img src="../../images/logo/TROTI LOGO - SGI.png" alt="Troti" width="28" height="28">
+			<p class="footer-copy">Gabriel Tomás e Hugo Franco - Academic project, Universidade de Leiria e Oeste.</p>
+			<nav class="footer-nav" aria-label="Footer">
+				<a class="nav-link" href="../index.html">Home</a>
+				<a class="nav-link" href="../products.html">Products</a>
+			</nav>
+		</div>
+	</footer>
+    
+    <!-- Scripts -->
+    <script src="gallery.js"></script>
+    <script type="importmap">
+    {
+    "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" defer src="../scripts/cena.js"></script>
+</body>
+</html>
