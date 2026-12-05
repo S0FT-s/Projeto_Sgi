@@ -190,3 +190,41 @@ btn_fold.addEventListener('click',function playFold(){
     }
     animation_dobrar = !animation_dobrar;
 });
+
+//02 | RODA_TRASEIRAAction.003
+//04 | RODA_DIANTEIRAAction.003
+btn_move.addEventListener('click',function playMove(){
+    if(animation_move){
+        actions['02 | RODA_TRASEIRAAction.003'].stop();
+        actions['04 | RODA_DIANTEIRAAction.003'].stop();    
+    }
+    if(animation_dobrar || animation_steer || animation_stop){
+        return
+    }
+    if(!animation_move){
+        actions['02 | RODA_TRASEIRAAction.003'].play();
+        actions['04 | RODA_DIANTEIRAAction.003'].play(); 
+    }
+    animation_move = !animation_move;
+});
+
+//tá estragado ver o que se passa
+btn_steer.addEventListener('click',function playSteer(){
+    if(animation_steer){
+        actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].stop();    
+    }
+    if(animation_dobrar || animation_move || animation_stop){
+        return
+    }
+    if(!animation_steer){
+        actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].play();
+    }
+    animation_steer = !animation_steer;
+});
+
+btn_stop.addEventListener('click',function StopAnimations(){
+    actions['PIVO_DOBRAR_GUIADORAction.003'].stop();    
+    actions['02 | RODA_TRASEIRAAction.003'].stop();
+    actions['04 | RODA_DIANTEIRAAction.003'].stop();    
+    actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].stop(); 
+});
