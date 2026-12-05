@@ -17,7 +17,7 @@
 <body>
 	<header class="nav">
 		<div class="container nav-inner">
-			<a class="brand" href="index.html" aria-label="Troti, home">
+			<a class="brand" href="../index.html" aria-label="Troti, home">
 				<img src="../../images/logo/TROTI LOGO - SGI.png" alt="" width="40" height="40">
 				<span class="brand-name">Troti</span>
 			</a>
@@ -30,12 +30,22 @@
 
     <main class="container product-page">
         <!-- Image gallery -->
-        <section class="gallery" aria-label="Product photos">
+        <section 
+            class="gallery"
+            aria-label="Product photos" 
+            data-folder="../../images/Segway-Ninebot-E2-Pro-E/"
+            data-photos="front.webp,folded.jpg,handlebar.png"
+            data-scooter_name="Segway-Ninebot E2 Pro E"
+        >
+        <!-- 
+            data-folder é para dizer ao js o path para o folder das fotos
+            data-photos é o nome das imagens 
+        -->
         <button class="gallery-btn" id="prev" type="button" aria-label="Previous photo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <img id="gallery-img" class="gallery-img"
-            src="../../images/SEGWAY-NINEBOT NINEBOT E2 Pro E/front.webp"
+            src="../../images/Segway-Ninebot-E2-Pro-E/front.webp"
             alt="Segway-Ninebot E2 Pro E electric scooter, photo 1">
         <button class="gallery-btn" id="next" type="button" aria-label="Next photo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -44,7 +54,7 @@
 
         <!-- Product info -->
         <section class="info">
-        <h1 class="product-name">Electric Scooter SEGWAY-NINEBOT NINEBOT E2 Pro E</h1>
+        <h1 class="product-name">Segway-Ninebot E2 Pro E</h1>
 
         <p class="product-price">249,99 €</p>
         <p class="small">Estimated Price</p>
@@ -161,18 +171,16 @@
 	</footer>
     
     
-  <!-- Scripts -->
-  <script type="importmap">
+    <!-- Scripts -->
+    <script src="gallery.js"></script>
+    <script type="importmap">
     {
     "imports": {
-      "three": "/node_modules/three/build/three.module.js",
-      "three/addons/": "/node_modules/three/examples/jsm/"
-      }
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+        }
     }
-  </script>
-  <script type="module" defer src="../scripts/cena.js"></script>
-
-
-    <script src="product.js"></script>
+    </script>
+    <script type="module" defer src="../scripts/cena.js"></script>
 </body>
 </html>

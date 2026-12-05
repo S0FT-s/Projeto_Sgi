@@ -1,9 +1,8 @@
 // Photo gallery for the product detail page.
-const photos = [
-	"../../images/SEGWAY-NINEBOT NINEBOT E2 Pro E/front.webp",
-	"../../images/SEGWAY-NINEBOT NINEBOT E2 Pro E/folded.jpg",
-	"../../images/SEGWAY-NINEBOT NINEBOT E2 Pro E/handlebar.png"
-];
+const gallery = document.querySelector(".gallery");
+const folder = gallery.dataset.folder;
+const photos = gallery.dataset.photos.split(",").map(file => folder + file);
+const scooter_name = gallery.dataset.scooter_name;
 
 const img = document.getElementById("gallery-img");
 const prev = document.getElementById("prev");
@@ -13,7 +12,7 @@ let index = 0;
 function show(i) {
 	index = (i + photos.length) % photos.length;
 	img.src = photos[index];
-	img.alt = "Segway-Ninebot E2 Pro E electric scooter, photo " + (index + 1) + " of " + photos.length;
+	img.alt = scooter_name + " scooter, photo " + (index + 1) + " of " + photos.length;
 }
 
 if (photos.length < 2) {
