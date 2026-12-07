@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const scene = new THREE.Scene();
+const mixer = new THREE.AnimationMixer(scene);
 scene.background = new THREE.Color(0xeeeeee);
 const viewerBox = document.querySelector('.viewer-box');
 
@@ -49,8 +50,8 @@ scene.add(pointLight);
 let cube = null;
 let original = null;   // NEW: replaces old_material
 const loader = new GLTFLoader();
-let mixer;
 const actions = {};
+const FPS = 24;
 
 loader.load('../../modelo/Trotinete.gltf', function (gltf) {
     gltf.scene.traverse(function (element) {
@@ -69,12 +70,13 @@ loader.load('../../modelo/Trotinete.gltf', function (gltf) {
             }
         }
     });
+
     scene.add(gltf.scene);
-    mixer = new THREE.AnimationMixer(gltf.scene);
     for(const clip of gltf.animations){
         console.log("nome = "+clip.name);
         actions[clip.name] = mixer.clipAction(clip);
     }
+    
     renderize();
 });
 
@@ -171,12 +173,13 @@ let btn_move = document.getElementById('btn-move');
 let btn_steer = document.getElementById('btn-steer');
 let btn_stop = document.getElementById('btn-stop');
 
+let btn_animations = [btn_fold, btn_move, btn_steer, btn_stop];
+
 //Serve para evitar ter varias animações a correr 
 let animation_dobrar = false;
 let animation_move   = false;
 let animation_steer  = false;
 let animation_stop   = false;
-
 
 btn_fold.addEventListener('click',function playFold(){
     if(animation_dobrar){
@@ -208,16 +211,23 @@ btn_move.addEventListener('click',function playMove(){
     animation_move = !animation_move;
 });
 
-//tá estragado ver o que se passa
-btn_steer.addEventListener('click',function playSteer(){
-    if(animation_steer){
-        actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].stop();    
+//03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003
+//00 | TROTINETA_ROOTAction.003
+btn_steer.addEventListener('click', function playSteer() {
+    if(animation_steer) {
+        actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].stop();
+        actions['00 | TROTINETA_ROOTAction.003'].stop();    
     }
     if(animation_dobrar || animation_move || animation_stop){
         return
     }
-    if(!animation_steer){
+    if(!animation_steer) {
+        //dizer para começar apartir do frame 149 em segundos
+        actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].time = (150 - 1) / FPS;
+        actions['00 | TROTINETA_ROOTAction.003'].time = (150 - 1) / FPS;
+        //play
         actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].play();
+        actions['00 | TROTINETA_ROOTAction.003'].play();
     }
     animation_steer = !animation_steer;
 });
@@ -226,5 +236,11 @@ btn_stop.addEventListener('click',function StopAnimations(){
     actions['PIVO_DOBRAR_GUIADORAction.003'].stop();    
     actions['02 | RODA_TRASEIRAAction.003'].stop();
     actions['04 | RODA_DIANTEIRAAction.003'].stop();    
-    actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].stop(); 
+    actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].stop();
+    actions['00 | TROTINETA_ROOTAction.003'].stop();
+    
+    animation_dobrar = false;
+    animation_move   = false;
+    animation_steer  = false;
+    animation_stop   = false;
 });
