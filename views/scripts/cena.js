@@ -111,16 +111,18 @@ let btn_left = document.getElementById('btn-left');
 let btn_right = document.getElementById('btn-right');
 let btn_reset = document.getElementById('btn-reset');
 
-function removeActiveClasses(){
-    btn_front.classList.remove("active");
-    btn_back.classList.remove("active");
-    btn_left.classList.remove("active");
-    btn_right.classList.remove("active");
+let camera_buttons = [btn_front, btn_back, btn_left, btn_right];
+
+function removeActiveClasses(array){
+    array.forEach(element => {
+        element.classList.remove("active");
+    });
 }
-function changeActiveCamera(btn_to_activate){
-    removeActiveClasses();
+function changeActiveButton(btn_to_activate, array){
+    removeActiveClasses(array);
     btn_to_activate.classList.add("active");
 }
+
 
 btn_shadow.addEventListener('click', function toggleShadow(){
     pointLight.castShadow = !pointLight.castShadow;
@@ -131,33 +133,33 @@ btn_shadow.addEventListener('click', function toggleShadow(){
 btn_front.addEventListener('click', function SetCameraFront(){
     camera.position.set(2, 1, 0);
     camera.lookAt(0, 0, 0);
-    changeActiveCamera(this);
+    changeActiveButton(this, camera_buttons);
     renderize();
 });
 
 btn_back.addEventListener('click', function SetCameraBack(){
     camera.position.set(-2, 1, 0);
     camera.lookAt(0, 0, 0);
-    changeActiveCamera(this);
+    changeActiveButton(this, camera_buttons);
     renderize();
 });
 
 btn_left.addEventListener('click', function SetCameraLeft(){
     camera.position.set(0, 1, 2);
     camera.lookAt(0, 0, 0);
-    changeActiveCamera(this);
+    changeActiveButton(this, camera_buttons);
     renderize();
 });
 
-btn_right.addEventListener('click', function SetCameraRigth(){
+btn_right.addEventListener('click', function SetCameraRight(){
     camera.position.set(0, 1, -2);
     camera.lookAt(0, 0, 0);
-    changeActiveCamera(this);
+    changeActiveButton(this, camera_buttons);
     renderize();
 });
 
 btn_reset.addEventListener('click',function Reset(){
-    removeActiveClasses();
+    removeActiveClasses(camera_buttons);
     pointLight.castShadow = false;
     btn_shadow.checked = pointLight.castShadow;
     camera.position.set(2, 2, 2);
@@ -168,7 +170,7 @@ btn_reset.addEventListener('click',function Reset(){
 
 
 //Butoẽs responsaveis pelas animações
-let btn_fold = document.getElementById('btn-toggle-fold');
+let btn_fold = document.getElementById('btn-fold');
 let btn_move = document.getElementById('btn-move');
 let btn_steer = document.getElementById('btn-steer');
 let btn_stop = document.getElementById('btn-stop');
@@ -179,16 +181,16 @@ let btn_animations = [btn_fold, btn_move, btn_steer, btn_stop];
 let animation_dobrar = false;
 let animation_move   = false;
 let animation_steer  = false;
-let animation_stop   = false;
 
 btn_fold.addEventListener('click',function playFold(){
     if(animation_dobrar){
-        actions['PIVO_DOBRAR_GUIADORAction.003'].stop();    
+        return;    
     }
-    if(animation_move || animation_steer || animation_stop){
-        return
+    if(animation_move || animation_steer){
+        endAnimations();
     }
     if(!animation_dobrar){
+        changeActiveButton(btn_fold, btn_animations);
         actions['PIVO_DOBRAR_GUIADORAction.003'].play();
     }
     animation_dobrar = !animation_dobrar;
@@ -198,13 +200,13 @@ btn_fold.addEventListener('click',function playFold(){
 //04 | RODA_DIANTEIRAAction.003
 btn_move.addEventListener('click',function playMove(){
     if(animation_move){
-        actions['02 | RODA_TRASEIRAAction.003'].stop();
-        actions['04 | RODA_DIANTEIRAAction.003'].stop();    
+        return;    
     }
-    if(animation_dobrar || animation_steer || animation_stop){
-        return
+    if(animation_dobrar || animation_steer){
+        endAnimations();
     }
     if(!animation_move){
+        changeActiveButton(btn_move, btn_animations);
         actions['02 | RODA_TRASEIRAAction.003'].play();
         actions['04 | RODA_DIANTEIRAAction.003'].play(); 
     }
@@ -215,13 +217,13 @@ btn_move.addEventListener('click',function playMove(){
 //00 | TROTINETA_ROOTAction.003
 btn_steer.addEventListener('click', function playSteer() {
     if(animation_steer) {
-        actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].stop();
-        actions['00 | TROTINETA_ROOTAction.003'].stop();    
+        return;   
     }
-    if(animation_dobrar || animation_move || animation_stop){
-        return
+    if(animation_dobrar || animation_move){
+        endAnimations();
     }
     if(!animation_steer) {
+        changeActiveButton(btn_steer, btn_animations);
         //dizer para começar apartir do frame 149 em segundos
         actions['03 | DIRECAO_VIRAR_GUIADOR_E_RODAAction.003'].time = (150 - 1) / FPS;
         actions['00 | TROTINETA_ROOTAction.003'].time = (150 - 1) / FPS;
@@ -232,7 +234,7 @@ btn_steer.addEventListener('click', function playSteer() {
     animation_steer = !animation_steer;
 });
 
-btn_stop.addEventListener('click',function StopAnimations(){
+function endAnimations(){
     actions['PIVO_DOBRAR_GUIADORAction.003'].stop();    
     actions['02 | RODA_TRASEIRAAction.003'].stop();
     actions['04 | RODA_DIANTEIRAAction.003'].stop();    
@@ -242,5 +244,9 @@ btn_stop.addEventListener('click',function StopAnimations(){
     animation_dobrar = false;
     animation_move   = false;
     animation_steer  = false;
-    animation_stop   = false;
+}
+
+btn_stop.addEventListener('click',function StopAnimations(){
+    removeActiveClasses(btn_animations);
+    endAnimations();
 });
