@@ -20,6 +20,7 @@ renderer.shadowMap.enabled = true;
 TIRAR OS HELPERS SSSSSSSSSSSSSSSS
 
 */
+window.cena = scene; //E ISTO TMB BBBBBBBBBBBBBBB
 // Adiciona a grelha e os eixos à cena
 const gridHelper = new THREE.GridHelper(20, 20);
 scene.add(gridHelper);
@@ -47,7 +48,7 @@ pointLight.castShadow = false;
 scene.add(pointLight);
 
 // MODEL
-let cube = null;
+let troti = null;
 let original = null;   // NEW: replaces old_material
 const loader = new GLTFLoader();
 const actions = {};
@@ -58,9 +59,9 @@ loader.load('../../modelo/Trotinete.gltf', function (gltf) {
         if (element.isMesh) {
             element.castShadow = true;
             element.receiveShadow = true;
-
-            if (element.name == 'Cubo') {
-                cube = element;
+            console.log(element.name);
+            if (element.name == 'Cubo') { //o element name NAO E CUBO, WTF IS GOING ON
+                troti = element;
                 original = {
                     material: element.material,
                     color: element.material.color.clone(),
@@ -102,33 +103,52 @@ function animation(){
 
 animation();
 
+//remover classes ativas (descelecionar tudo que se encontra no array)
+function removeActiveClasses(array){
+    array.forEach(element => {
+        element.classList.remove("active");
+    });
+}
+//mudar o butao ativo
+function changeActiveButton(btn_to_activate, array){
+    removeActiveClasses(array);
+    btn_to_activate.classList.add("active");
+}
 
-//Parte Responsavel pelos angulos de vizualização
 let btn_shadow = document.getElementById('btn_shadow');
+let color_radios = document.querySelectorAll('input[name="color"]');
 let btn_front = document.getElementById('btn-front');
 let btn_back = document.getElementById('btn-back');
 let btn_left = document.getElementById('btn-left');
 let btn_right = document.getElementById('btn-right');
 let btn_reset = document.getElementById('btn-reset');
 
-let camera_buttons = [btn_front, btn_back, btn_left, btn_right];
-
-function removeActiveClasses(array){
-    array.forEach(element => {
-        element.classList.remove("active");
-    });
-}
-function changeActiveButton(btn_to_activate, array){
-    removeActiveClasses(array);
-    btn_to_activate.classList.add("active");
-}
-
-
 btn_shadow.addEventListener('click', function toggleShadow(){
     pointLight.castShadow = !pointLight.castShadow;
     btn_shadow.checked = pointLight.castShadow;
     renderize();
 });
+
+color_radios.forEach(radio => {
+    radio.addEventListener('change', function() {
+        const corEscolhida = this.value;
+
+        if (troti) {
+            if (corEscolhida === 'white') {
+                troti.material.color.set(0xffffff);
+            } else if (corEscolhida === 'black') {
+                troti.material.color.set(0x111111);
+            } else if (corEscolhida === 'red') {
+                troti.material.color.set(0x8b0000);
+            }
+            renderize();
+        }
+    });
+});
+
+
+//Parte Responsavel pelos angulos de vizualização
+let camera_buttons = [btn_front, btn_back, btn_left, btn_right];
 
 btn_front.addEventListener('click', function SetCameraFront(){
     camera.position.set(2, 1, 0);
@@ -158,6 +178,7 @@ btn_right.addEventListener('click', function SetCameraRight(){
     renderize();
 });
 
+//resetar os atribuitos de shadow, cor e camera
 btn_reset.addEventListener('click',function Reset(){
     removeActiveClasses(camera_buttons);
     pointLight.castShadow = false;

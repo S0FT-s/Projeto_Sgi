@@ -239,7 +239,7 @@
 }
 .dot-white { background: #FFFFFF; }
 .dot-black { background: #2B2B2B; }
-.dot-red   { background: #C8102E; }
+.dot-red   { background: #8B0000; }
 .color-radio input:checked + .color-dot {
 	outline: 2px solid var(--black);
 	outline-offset: 2px;
