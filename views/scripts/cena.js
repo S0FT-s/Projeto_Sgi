@@ -47,28 +47,57 @@ pointLight.intensity = 100;
 pointLight.castShadow = false;              
 scene.add(pointLight);
 
-// MODEL
-let troti = null;
-let original = null;   // NEW: replaces old_material
+//meti estas point lights para ver se realmente tava pintado o que queria--------------------------------------------------
+const pointLight2 = new THREE.PointLight('white');
+pointLight2.position.set(0, 1, 4);
+pointLight2.intensity = 100;
+pointLight2.castShadow = false;
+scene.add(pointLight2);
+
+const pointLight3 = new THREE.PointLight('white');
+pointLight3.position.set(0, 1, -4);
+pointLight3.intensity = 100;
+pointLight3.castShadow = false;
+scene.add(pointLight3);
+
+const pointLight4 = new THREE.PointLight('white');
+pointLight4.position.set(-3, -4, 0);
+pointLight4.intensity = 100;
+pointLight4.castShadow = false;
+scene.add(pointLight4);
+
+// MODEL & CORES
+let paintable_parts = [];
+let coresOriginais = new Map();
 const loader = new GLTFLoader();
 const actions = {};
 const FPS = 24;
+
+// Lista das peças que vão mudar de cor
+const parts_to_paint = [
+    'Plataforma_|_corpo_alumínio',
+    'Coluna_|_tubo_principal',
+    'Forquilha_|_suporte_1',
+    'Forquilha_|_suporte_-1',
+    'Braço_de_suporte_traseiro',
+    'Guiador_|_barra_transversal'
+];
 
 loader.load('../../modelo/Trotinete.gltf', function (gltf) {
     gltf.scene.traverse(function (element) {
         if (element.isMesh) {
             element.castShadow = true;
             element.receiveShadow = true;
-            console.log(element.name);
-            if (element.name == 'Cubo') { //o element name NAO E CUBO, WTF IS GOING ON
-                troti = element;
-                original = {
-                    material: element.material,
-                    color: element.material.color.clone(),
-                    castShadow: element.castShadow,
-                    visible: element.visible
-                };
+
+            if (parts_to_paint.includes(element.name)) {
+                element.material = element.material.clone();
+                paintable_parts.push(element);
+                coresOriginais.set(element, element.material.color.clone());
             }
+
+            paintable_parts.forEach(parte => {
+                parte.material.color.set(0x2b2b2b);
+            });
         }
     });
 
@@ -130,19 +159,23 @@ btn_shadow.addEventListener('click', function toggleShadow(){
 });
 
 color_radios.forEach(radio => {
-    radio.addEventListener('change', function() {
-        const corEscolhida = this.value;
+    radio.addEventListener('change', function () {
+        let pickedColor = this.value;
+        let hexColor;
 
-        if (troti) {
-            if (corEscolhida === 'white') {
-                troti.material.color.set(0xffffff);
-            } else if (corEscolhida === 'black') {
-                troti.material.color.set(0x111111);
-            } else if (corEscolhida === 'red') {
-                troti.material.color.set(0x8b0000);
-            }
-            renderize();
+        if (pickedColor === 'white'){
+            hexColor = 0xeeeeee;
+        }else if (pickedColor === 'black'){
+            hexColor = 0x2b2b2b;
+        }else if(pickedColor === 'red'){
+            hexColor = 0x8b0000;
         }
+
+        paintable_parts.forEach(parte => {
+            parte.material.color.set(hexColor);
+        });
+
+        renderize();
     });
 });
 
@@ -179,18 +212,27 @@ btn_right.addEventListener('click', function SetCameraRight(){
 });
 
 //resetar os atribuitos de shadow, cor e camera
-btn_reset.addEventListener('click',function Reset(){
+btn_reset.addEventListener('click', function Reset(){
     removeActiveClasses(camera_buttons);
     pointLight.castShadow = false;
     btn_shadow.checked = pointLight.castShadow;
     camera.position.set(2, 2, 2);
     camera.lookAt(0, 0, 0);
 
+    let blackRadio = document.querySelector('input[name="color"][value="black"]');
+    if (blackRadio){
+       blackRadio.checked = true; 
+    }
+
+    paintable_parts.forEach(part => {
+        const corOriginal = coresOriginais.get(part);
+        if (corOriginal) part.material.color.copy(corOriginal);
+    });
+
     renderize();
 });
 
-
-//Butoẽs responsaveis pelas animações
+//Botoẽs responsaveis pelas animações
 let btn_fold = document.getElementById('btn-fold');
 let btn_move = document.getElementById('btn-move');
 let btn_steer = document.getElementById('btn-steer');

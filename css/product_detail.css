@@ -237,7 +237,7 @@
 	border: 1px solid var(--border);
 	border-radius: 4px;
 }
-.dot-white { background: #FFFFFF; }
+.dot-white { background: #EEEEEE; }
 .dot-black { background: #2B2B2B; }
 .dot-red   { background: #8B0000; }
 .color-radio input:checked + .color-dot {
