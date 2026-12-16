@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+import { criarChao } from './ground.js';
+
 const scene = new THREE.Scene();
 const mixer = new THREE.AnimationMixer(scene);
 scene.background = new THREE.Color(0xeeeeee);
@@ -20,13 +22,13 @@ renderer.shadowMap.enabled = true;
 TIRAR OS HELPERS SSSSSSSSSSSSSSSS
 
 */
-window.cena = scene; //E ISTO TMB BBBBBBBBBBBBBBB
-// Adiciona a grelha e os eixos à cena
-const gridHelper = new THREE.GridHelper(20, 20);
-scene.add(gridHelper);
+// window.cena = scene; //E ISTO TMB BBBBBBBBBBBBBBB
+// // Adiciona a grelha e os eixos à cena
+// const gridHelper = new THREE.GridHelper(20, 20);
+// scene.add(gridHelper);
 
-const axesHelper = new THREE.AxesHelper(5);
-scene.add(axesHelper);
+// const axesHelper = new THREE.AxesHelper(5);
+// scene.add(axesHelper);
 
 const camera = new THREE.PerspectiveCamera(70, width / height, 0.01, 1000);
 camera.position.set(2, 2, 2);
@@ -35,36 +37,10 @@ camera.lookAt(0, 0, 0);
 function renderize() {
     renderer.render(scene, camera);
 }
-
-// ORBIT
+const { mainLight, floor } = criarChao(scene, renderer, renderize);
+    // ORBIT
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.addEventListener('change', renderize);
-
-//LIGHT
-const pointLight = new THREE.PointLight('white');
-pointLight.position.set(3, 4, 0);
-pointLight.intensity = 100;
-pointLight.castShadow = false;              
-scene.add(pointLight);
-
-//meti estas point lights para ver se realmente tava pintado o que queria--------------------------------------------------
-const pointLight2 = new THREE.PointLight('white');
-pointLight2.position.set(0, 1, 4);
-pointLight2.intensity = 100;
-pointLight2.castShadow = false;
-scene.add(pointLight2);
-
-const pointLight3 = new THREE.PointLight('white');
-pointLight3.position.set(0, 1, -4);
-pointLight3.intensity = 100;
-pointLight3.castShadow = false;
-scene.add(pointLight3);
-
-const pointLight4 = new THREE.PointLight('white');
-pointLight4.position.set(-3, -4, 0);
-pointLight4.intensity = 100;
-pointLight4.castShadow = false;
-scene.add(pointLight4);
 
 // MODEL & CORES
 let paintable_parts = [];
@@ -88,17 +64,20 @@ loader.load('../../modelo/Trotinete.gltf', function (gltf) {
         if (element.isMesh) {
             element.castShadow = true;
             element.receiveShadow = true;
-
+            
             if (parts_to_paint.includes(element.name)) {
                 element.material = element.material.clone();
                 paintable_parts.push(element);
                 coresOriginais.set(element, element.material.color.clone());
             }
-
+            
             paintable_parts.forEach(parte => {
                 parte.material.color.set(0x2b2b2b);
             });
         }
+        gltf.scene.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(gltf.scene);
+        floor.position.y = box.min.y;
     });
 
     scene.add(gltf.scene);
@@ -153,8 +132,12 @@ let btn_right = document.getElementById('btn-right');
 let btn_reset = document.getElementById('btn-reset');
 
 btn_shadow.addEventListener('click', function toggleShadow(){
-    pointLight.castShadow = !pointLight.castShadow;
-    btn_shadow.checked = pointLight.castShadow;
+    //pointLight.castShadow = !pointLight.castShadow;
+    // mainLight.castShadow = !mainLight.castShadow;
+    // btn_shadow.checked = pointLight.castShadow;
+    mainLight.castShadow = !mainLight.castShadow;
+    btn_shadow.checked = mainLight.castShadow;
+    renderize();
     renderize();
 });
 
